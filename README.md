@@ -1,3 +1,47 @@
+# Gemini QA API (FastAPI)
+
+Small FastAPI backend that forwards a question to Google's Generative Language (Gemini) REST API and returns the answer.
+
+Files added:
+- `app/main.py` - FastAPI application with POST /ask endpoint.
+- `requirements.txt` - Python dependencies.
+- `.env.example` - example environment file including the API key you provided.
+- `tests/test_ask.py` - simple pytest that mocks the Gemini API.
+
+Quick start (Windows PowerShell):
+
+1. Create and activate a virtual environment:
+
+```powershell
+python -m venv .venv; .\.venv\Scripts\Activate.ps1
+```
+
+2. Install dependencies:
+
+```powershell
+pip install -r requirements.txt
+```
+
+3. Copy the example .env and set your API key (the file already contains the key you gave; for security, keep real keys secret):
+
+```powershell
+copy .env.example .env
+```
+
+4. Run the server:
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+5. Call the API from Postman (or curl):
+
+- POST http://127.0.0.1:8000/ask
+- Body (JSON): { "question": "What is 2+2?" }
+
+The server will forward the prompt to the Gemini REST endpoint. You can override the model and max_output_tokens by including them in the JSON body.
+
+Security note: You provided your API key in the request; keep it private. For production, prefer storing secrets in a secure vault or environment-specific secret store.
 # square-1-ai-ai
 
 AI experiments
