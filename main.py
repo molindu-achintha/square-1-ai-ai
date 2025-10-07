@@ -1,5 +1,6 @@
 import os
 import json
+from flask import Flask, request, jsonify
 from google import genai
 from google.genai import types
 
@@ -28,10 +29,10 @@ else:
 QA_SCHEMA = {
     "type": "object",
     "properties": {
-        "question": {
-            "type": "string",
-            "description": "The original question posed by the user.",
-        },
+        # "question": {
+        #     "type": "string",
+        #     "description": "The original question posed by the user.",
+        # },
         "answer": {
             "type": "string",
             "description": "The clear and concise answer to the question.",
@@ -41,7 +42,7 @@ QA_SCHEMA = {
             "description": "A score from 0.0 to 1.0 indicating certainty of the answer.",
         }
     },
-    "required": ["question", "answer", "confidence_score"],
+    "required": [ "answer", "confidence_score"],
 }
 
 # --- Core Function ---
@@ -56,6 +57,12 @@ def get_json_answer(question: str) -> dict:
         A dictionary (parsed JSON object) containing the answer, or an error dict.
     """
     print(f"-> Sending question to Gemini: '{question}'")
+
+    if client is None:
+        return {
+            "error": "Gemini client not initialized",
+            "details": "GEMINI_API_KEY is not set or the client failed to initialize."
+        }
 
     try:
         # Create the generation configuration
@@ -90,19 +97,28 @@ def get_json_answer(question: str) -> dict:
 
 # --- Main Execution ---
 if __name__ == "__main__":
-    
-    # 1. Simple factual question
-    query_1 = "What is the capital of France and its primary river?"
-    answer_1 = get_json_answer(query_1)
-    
-    print("\n--- JSON Answer 1 ---")
-    print(json.dumps(answer_1, indent=4))
-    print("-" * 30)
+    # If run directly, start the Flask server which exposes /ask
+    app = Flask(__name__)
 
-    # 2. Another simple question
-    query_2 = "How many days are in a leap year?"
-    answer_2 = get_json_answer(query_2)
-    
-    print("\n--- JSON Answer 2 ---")
-    print(json.dumps(answer_2, indent=4))
-    print("-" * 30)
+    @app.route('/ask', methods=['POST'])
+    def ask_endpoint():
+        # Expect a JSON payload: {"question": "..."}
+        try:
+            payload = request.get_json()
+        except Exception:
+            return jsonify({"error": "Invalid JSON payload"}), 400
+
+        if not payload or 'question' not in payload:
+            return jsonify({"error": "Missing 'question' in JSON payload"}), 400
+
+        question = payload['question']
+        result = get_json_answer(question)
+
+        # If result contains an error, return with 500
+        if isinstance(result, dict) and result.get('error'):
+            return jsonify(result), 500
+
+        return jsonify(result)
+
+    # Start the Flask development server
+    app.run(host='127.0.0.1', port=5000, debug=True)
