@@ -4,10 +4,7 @@ from flask import Flask, request, jsonify
 from google import genai
 from google.genai import types
 
-# --- Configuration ---
-# Only initialize the client when a real API key is present. This avoids
-# creating a partially-initialized Client object which can raise in its
-# destructor if initialization fails.
+
 API_KEY = os.environ.get("GEMINI_API_KEY")
 
 if not API_KEY:
