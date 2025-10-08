@@ -1,5 +1,7 @@
 # square-1-ai-ai
 
+Sample chatbot using Gemini api
+
 Python project environment for the repository.
 
 Setup
