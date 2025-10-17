@@ -5,6 +5,7 @@ from google import genai
 from google.genai import types
 
 
+
 API_KEY = os.environ.get("GEMINI_API_KEY")
 
 if not API_KEY:
