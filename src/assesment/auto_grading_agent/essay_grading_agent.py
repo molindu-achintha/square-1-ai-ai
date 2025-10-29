@@ -3,10 +3,12 @@ from langchain.prompts import PromptTemplate
 from langchain.chains import LLMChain
 from langchain.output_parsers import StructuredOutputParser, ResponseSchema
 from langchain.embeddings import HuggingFaceEmbeddings
-from langchain.vectorstores import Chroma
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.agents import initialize_agent, Tool, AgentType
 from langchain.memory import ConversationBufferMemory
+import numpy as np
+import logging
+from uuid import uuid4
 import json
 from app.config import settings
 
@@ -31,6 +33,14 @@ class GradingAgent:
             chunk_overlap=50,
             separators=["\n\n", "\n", ".", "!", "?", ",", " ", ""]
         )
+        # Matching configuration
+        self.match_threshold = 0.60  # similarity threshold to consider a model chunk matched
+        self.top_k = 3  # number of top matches to return per user chunk
+
+        # Logger
+        self.logger = logging.getLogger(__name__)
+        if not self.logger.handlers:
+            logging.basicConfig(level=logging.INFO)
         
         # Define output parser for structured grading results
         self.response_schemas = [
@@ -44,59 +54,85 @@ class GradingAgent:
         
     def perform_semantic_search(self, model_answer: str, user_answer: str) -> dict:
         """
-        Perform semantic search using LangChain's Chroma vector store
-        to find similarities between model and user answers
+        Perform semantic matching using embeddings + cosine similarity.
+
+        This avoids creating temporary vectorstore collections and is
+        deterministic and faster for small texts.
         """
-        # Split model answer into chunks
-        model_chunks = self.text_splitter.split_text(model_answer)
-        
-        # Create a temporary vector store with model answer
-        vectorstore = Chroma.from_texts(
-            texts=model_chunks,
-            embedding=self.embeddings,
-            collection_name="temp_grading"
-        )
-        
-        # Split user answer into chunks
-        user_chunks = self.text_splitter.split_text(user_answer)
-        
-        # Find semantic matches for each user chunk
+        model_chunks = [c for c in self.text_splitter.split_text(model_answer) if c.strip()]
+        user_chunks = [c for c in self.text_splitter.split_text(user_answer) if c.strip()]
+
+        if not model_chunks or not user_chunks:
+            self.logger.debug("Empty model or user chunks -> skipping semantic search")
+            return {
+                'total_user_chunks': len(user_chunks),
+                'total_model_chunks': len(model_chunks),
+                'semantic_matches': [],
+                'coverage_percentage': 0.0,
+                'average_similarity': 0.0
+            }
+
+        # Compute embeddings for chunks
+        try:
+            model_embs = np.array(self.embeddings.embed_documents(model_chunks))
+            user_embs = np.array(self.embeddings.embed_documents(user_chunks))
+        except Exception as e:
+            self.logger.exception("Embedding error: %s", e)
+            return {
+                'total_user_chunks': len(user_chunks),
+                'total_model_chunks': len(model_chunks),
+                'semantic_matches': [],
+                'coverage_percentage': 0.0,
+                'average_similarity': 0.0
+            }
+
+        # Normalize embeddings
+        def _norm_rows(mat: np.ndarray) -> np.ndarray:
+            norms = np.linalg.norm(mat, axis=1, keepdims=True)
+            norms[norms == 0] = 1.0
+            return mat / norms
+
+        model_embs = _norm_rows(model_embs)
+        user_embs = _norm_rows(user_embs)
+
+        # Cosine similarity matrix: user x model
+        sim_matrix = user_embs.dot(model_embs.T)
+
         semantic_matches = []
-        total_similarity = 0
-        
-        for user_chunk in user_chunks:
-            if user_chunk.strip():
-                # Perform similarity search
-                results = vectorstore.similarity_search_with_score(
-                    user_chunk,
-                    k=min(3, len(model_chunks))
-                )
-                
-                if results:
-                    # Calculate similarity (Chroma returns distance, convert to similarity)
-                    similarities = [1 / (1 + score) for _, score in results]
-                    avg_similarity = sum(similarities) / len(similarities)
-                    total_similarity += avg_similarity
-                    
-                    semantic_matches.append({
-                        'user_chunk': user_chunk,
-                        'matched_chunks': [doc.page_content for doc, _ in results],
-                        'similarity_scores': similarities
-                    })
-        
-        # Calculate overall coverage
-        coverage_percentage = (len(semantic_matches) / len(model_chunks) * 100) if model_chunks else 0
-        avg_similarity = (total_similarity / len(user_chunks)) if user_chunks else 0
-        
-        # Clean up vector store
-        vectorstore.delete_collection()
-        
+        total_best_similarity = 0.0
+        matched_model_indices = set()
+
+        for ui, user_chunk in enumerate(user_chunks):
+            sims = sim_matrix[ui]
+            # get top k indices and scores
+            top_k = min(self.top_k, sims.shape[0])
+            top_idx = np.argsort(-sims)[:top_k]
+            top_scores = [float(sims[i]) for i in top_idx]
+
+            # record which model chunks exceeded threshold
+            for i, score in zip(top_idx, top_scores):
+                if score >= self.match_threshold:
+                    matched_model_indices.add(int(i))
+
+            best_score = float(np.max(sims)) if sims.size else 0.0
+            total_best_similarity += best_score
+
+            semantic_matches.append({
+                'user_chunk': user_chunk,
+                'matched_chunks': [model_chunks[int(i)] for i in top_idx],
+                'similarity_scores': top_scores,
+                'best_score': best_score
+            })
+
+        coverage_percentage = (len(matched_model_indices) / len(model_chunks)) * 100.0
+        average_similarity = total_best_similarity / len(user_chunks)
+
         return {
             'total_user_chunks': len(user_chunks),
             'total_model_chunks': len(model_chunks),
             'semantic_matches': semantic_matches,
             'coverage_percentage': coverage_percentage,
-            'average_similarity': avg_similarity
+            'average_similarity': average_similarity
         }
     
     def create_grading_chain(self) -> LLMChain:
