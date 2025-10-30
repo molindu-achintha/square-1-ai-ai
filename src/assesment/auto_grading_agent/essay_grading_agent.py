@@ -59,7 +59,11 @@ class GradingAgent:
         This avoids creating temporary vectorstore collections and is
         deterministic and faster for small texts.
         """
-        model_chunks = [c for c in self.text_splitter.split_text(model_answer) if c.strip()]
+        # model_answer can be either a full string or a pre-computed list of keypoints.
+        if isinstance(model_answer, list):
+            model_chunks = [c.strip() for c in model_answer if c and c.strip()]
+        else:
+            model_chunks = [c for c in self.text_splitter.split_text(model_answer) if c.strip()]
         user_chunks = [c for c in self.text_splitter.split_text(user_answer) if c.strip()]
 
         if not model_chunks or not user_chunks:
@@ -134,6 +138,71 @@ class GradingAgent:
             'coverage_percentage': coverage_percentage,
             'average_similarity': average_similarity
         }
+
+    def extract_keypoints(self, model_answer: str, max_points: int = 10) -> list:
+        """
+        Extract concise keypoints from the scheme/model answer.
+
+        Strategy (simple, deterministic):
+        - Use explicit newlines if present (one bullet per line)
+        - Otherwise split into sentences and keep the most informative ones
+        - Trim and deduplicate; limit to max_points
+        This keeps the data we send to the LLM small and focused on the
+        essential points instead of the full model answer.
+        """
+        if not model_answer or not model_answer.strip():
+            return []
+
+        # First try to use explicit lines/bullets
+        lines = [l.strip() for l in model_answer.splitlines() if l.strip()]
+        if len(lines) >= 3:
+            # Clean bullets like '1.' or '-'
+            cleaned = []
+            for l in lines:
+                # remove leading numbering/bullets
+                cleaned_line = l
+                if cleaned_line.lstrip().startswith(('-', '*')):
+                    cleaned_line = cleaned_line.lstrip('-*').strip()
+                # strip leading numbering like '1.' or '1) '
+                cleaned_line = cleaned_line.lstrip()
+                cleaned.append(cleaned_line)
+            # dedupe while preserving order
+            seen = set()
+            keypoints = []
+            for k in cleaned:
+                if k not in seen and len(k) > 10:
+                    seen.add(k)
+                    keypoints.append(k)
+            return keypoints[:max_points]
+
+        # Fallback: split into sentences
+        import re
+        sentences = [s.strip() for s in re.split(r'(?<=[.!?;])\s+', model_answer) if s.strip()]
+        # keep sentences that look substantive
+        candidates = [s for s in sentences if len(s) > 20]
+        # dedupe
+        seen = set()
+        keypoints = []
+        for s in candidates:
+            if s not in seen:
+                seen.add(s)
+                keypoints.append(s)
+        # if still too long, further chunk longer sentences at commas
+        final_points = []
+        for s in keypoints:
+            if len(final_points) >= max_points:
+                break
+            if len(s) > 180:
+                parts = [p.strip() for p in s.split(',') if p.strip()]
+                for p in parts:
+                    if len(final_points) >= max_points:
+                        break
+                    if p not in seen and len(p) > 10:
+                        final_points.append(p)
+            else:
+                final_points.append(s)
+
+        return final_points[:max_points]
     
     def create_grading_chain(self) -> LLMChain:
         """
@@ -141,14 +210,14 @@ class GradingAgent:
         """
         format_instructions = self.output_parser.get_format_instructions()
         
-        grading_template = """You are an expert English literature teacher and essay grader. 
+    grading_template = """You are an expert English literature teacher and essay grader.
 Your task is to grade student essays fairly and provide constructive feedback.
 
 You will be given:
 1. The essay question
-2. A model answer (the ideal response)
+2. A list of concise model keypoints (extracted from the ideal response)
 3. The user's answer
-4. Semantic search results showing how closely the user's answer aligns with the model answer
+4. Semantic search results showing how closely the user's answer aligns with the keypoints
 
 Grading Criteria:
 - Content Accuracy (40%): Correctness of facts, concepts, and understanding
@@ -158,14 +227,14 @@ Grading Criteria:
 
 Consider the semantic search results:
 - Coverage percentage shows what portion of key points were addressed
-- Average similarity indicates how closely the user's content matches the model answer
+- Average similarity indicates how closely the user's content matches the model keypoints
 - Higher values indicate better alignment with the expected answer
 
 QUESTION:
 {question}
 
-MODEL ANSWER:
-{model_answer}
+MODEL KEYPOINTS (only these points are provided to you):
+{model_keypoints}
 
 USER'S ANSWER:
 {user_answer}
@@ -183,7 +252,7 @@ Detailed Semantic Matches:
 MAXIMUM MARKS: {max_marks}
 
 Please grade this answer fairly. Award partial credit for partially correct answers.
-Provide specific examples from the user's answer in your feedback.
+Provide specific examples from the user's answer in your feedback. Do NOT attempt to reconstruct or infer other parts of the model answer beyond the keypoints provided.
 
 {format_instructions}
 """
@@ -191,7 +260,7 @@ Provide specific examples from the user's answer in your feedback.
         prompt = PromptTemplate(
             template=grading_template,
             input_variables=[
-                "question", "model_answer", "user_answer", "max_marks",
+                "question", "model_keypoints", "user_answer", "max_marks",
                 "total_user_chunks", "total_model_chunks", "matches_found",
                 "coverage_percentage", "average_similarity", "semantic_details"
             ],
@@ -211,22 +280,29 @@ Provide specific examples from the user's answer in your feedback.
         Grade the user's answer using LangChain agent with semantic search
         """
         try:
-            # Step 1: Perform semantic search using LangChain
-            semantic_results = self.perform_semantic_search(model_answer, user_answer)
-            
+            # Step 0: Extract concise keypoints from the model/scheme answer
+            model_keypoints_list = self.extract_keypoints(model_answer)
+
+            # Step 1: Perform semantic search between keypoints and user answer
+            semantic_results = self.perform_semantic_search(model_keypoints_list, user_answer)
+
+            # Build a compact string representation of keypoints to send to the LLM
+            # We intentionally send only these short keypoints (not the full model answer)
+            model_keypoints_str = "\n".join(f"{i+1}. {kp}" for i, kp in enumerate(model_keypoints_list))
+
             # Step 2: Create grading chain
             grading_chain = self.create_grading_chain()
-            
+
             # Prepare semantic details for the prompt
             semantic_details = json.dumps(
                 semantic_results['semantic_matches'][:5],  # Limit to first 5 matches
                 indent=2
             )
-            
-            # Step 3: Run the grading chain
+
+            # Step 3: Run the grading chain (note: we pass model_keypoints, not the full model answer)
             result = grading_chain.invoke({
                 "question": question,
-                "model_answer": model_answer,
+                "model_keypoints": model_keypoints_str,
                 "user_answer": user_answer,
                 "max_marks": max_marks,
                 "total_user_chunks": semantic_results['total_user_chunks'],
