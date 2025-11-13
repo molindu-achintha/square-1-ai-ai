@@ -1,0 +1,84 @@
+{
+  "title": "Sri Lankan History Essay Type Questions",
+  "total_questions": 10,
+  "marks_per_question": 10,
+  "questions": [
+    {
+      "question_number": 1,
+      "marks": 10,
+      "question": "Describe the arrival of the Portuguese in Sri Lanka and their early interactions with the local kingdoms.",
+      "scheme_answer": "The Portuguese arrived in Sri Lanka in the early 16th century (1505). They established control over coastal areas and aimed to dominate trade, especially the spice trade. Early interactions included forming alliances with local rulers against rivals, missionary activity, construction of forts (e.g., Colombo, Galle), and conflicts with the Kingdom of Kotte and later Kandy. Their presence led to changes in trade patterns, the introduction of Christianity, and several local uprisings. The Portuguese rule created conditions that later enabled the arrival of the Dutch.",
+      "user_answer": "The Portuguese came in the 1500s and took over ports. They fought local kings and tried to control trade. They built forts and introduced Christianity. Their rule caused resistance and paved the way for the Dutch later."
+    },
+    {
+      "question_number": 2,
+      "marks": 10,
+      "question": "Explain the significance of the Kandyan Kingdom during the colonial period.",
+      "scheme_answer": "The Kandyan Kingdom (in the central highlands) remained independent longer than coastal kingdoms, resisting Portuguese and later Dutch advances. It served as a center of Sinhalese political and religious life, preserving Buddhist traditions and royal institutions. Kandy engaged in diplomacy with European powers, sometimes allying with one against another. British conquest of Kandy in 1815 ended indigenous monarchy in Sri Lanka and brought the entire island under colonial administration. The kingdom's resistance and eventual fall are key to understanding colonial consolidation.",
+      "user_answer": "Kandy was the last independent kingdom and kept traditions alive. It resisted colonials but fell to the British in 1815 which ended the monarchy and unified the island under colonial rule."
+    },
+    {
+      "question_number": 3,
+      "marks": 10,
+      "question": "Discuss the economic and social changes introduced during British rule in Sri Lanka.",
+      "scheme_answer": "British rule (from 1796/1815) reorganized administration and economy. They introduced plantation agriculture (coffee, then tea and rubber) on a large scale, brought Indian Tamil labourers for estates, and built roads, railways, and ports to serve exports. Land laws and taxation changed ownership patterns, and a Western-style bureaucracy and education system (missionary and government schools) expanded. These changes altered social structures, created ethnic and class divisions, and integrated Sri Lanka into global markets.",
+      "user_answer": "Under the British, plantations grew (tea, rubber) and they brought labourers from India. Infrastructure like railways supported exports. The economy shifted to plantations and social changes followed, including education and new land policies."
+    },
+    {
+      "question_number": 4,
+      "marks": 10,
+      "question": "Outline the main features of the independence movement in Sri Lanka and key leaders involved.",
+      "scheme_answer": "The independence movement developed in the early 20th century and accelerated after WWI. Key features included political reform campaigns, formation of the Ceylon National Congress (1919), demands for constitutional reforms, and civic movements for self-government. Leaders included D. S. Senanayake, Don Stephen Jayasuriya, Ponnambalam Arunachalam, and later D. S. Senanayake became first Prime Minister at independence in 1948. The movement combined constitutional negotiation with political organization rather than large-scale armed struggle.",
+      "user_answer": "Leaders like D.S. Senanayake and others led political campaigns for self-rule. The Ceylon National Congress and other groups pushed for reforms and negotiations, and Sri Lanka gained independence in 1948 through political means rather than war."
+    },
+    {
+      "question_number": 5,
+      "marks": 10,
+      "question": "Explain the origins and impact of the 1956 'Sinhala Only' policy on Sri Lankan society.",
+      "scheme_answer": "The 1956 Official Language Act (commonly 'Sinhala Only') made Sinhala the sole official language, marginalizing Tamil speakers. It was part of a wider surge in Sinhalese-Buddhist nationalism and political mobilization that brought S. W. R. D. Bandaranaike to power. The policy reduced opportunities for Tamils in public service and education, produced protests and communal tensions, and contributed to the long-term ethnic conflict. Attempts to address language rights later (e.g., Tamil language recognition) were made but tensions persisted.",
+      "user_answer": "In 1956 Sinhala became the only official language, which upset the Tamil community because it limited jobs and services. It increased ethnic tensions and is seen as one of the causes leading to later conflict."
+    },
+    {
+      "question_number": 6,
+      "marks": 10,
+      "question": "Describe the role of plantation Tamil communities in Sri Lanka's history and the challenges they faced.",
+      "scheme_answer": "Plantation Tamils (brought from South India during the 19th and early 20th centuries) worked on estate plantations for tea and rubber. They faced difficult working conditions, low wages, limited access to education and health, and insecure citizenship status after independence. Their social and economic marginalization shaped ethnic relations and labour movements; some later sought political recognition and improved rights.",
+      "user_answer": "Plantation Tamils were brought as workers for tea and rubber estates. They often had poor living conditions and limited rights, and faced problems after independence including citizenship issues and low access to services."
+    },
+    {
+      "question_number": 7,
+      "marks": 10,
+      "question": "Summarize the Sri Lankan civil conflict's main causes and its long-term consequences.",
+      "scheme_answer": "The civil conflict (late 20th century) had roots in ethnic tensions, language and citizenship policies, economic disparities, and perceived discrimination against Tamils. Militant groups like the Liberation Tigers of Tamil Eelam (LTTE) emerged seeking a separate state. The conflict caused tens of thousands of deaths, displacement, human rights abuses, and significant economic and social disruption. Post-war reconciliation, devolution of power, and addressing grievances remain long-term challenges.",
+      "user_answer": "The war grew from long-standing ethnic tensions and policies that discriminated against Tamils. The LTTE fought for a separate state and the long conflict caused heavy loss of life and damage; rebuilding and reconciliation are still issues."
+    },
+    {
+      "question_number": 8,
+      "marks": 10,
+      "question": "Discuss the archaeological and cultural significance of Anuradhapura and Polonnaruwa in Sri Lankan history.",
+      "scheme_answer": "Anuradhapura and Polonnaruwa were ancient capitals and major centers of Sinhalese civilisation, Buddhist religion, and irrigation-based agriculture. Anuradhapura (earliest ~4th century BCE onward) is notable for large stupas, monastic complexes, and hydraulic works. Polonnaruwa (medieval period) continued this tradition with monumental architecture, sculptures, and sophisticated irrigation systems. Both sites are UNESCO world heritage sites and key to understanding Sri Lanka's pre-modern statecraft, religion, and technology.",
+      "user_answer": "Anuradhapura and Polonnaruwa were old capitals with big stupas and irrigation systems. They were important religious and administrative centers and show the advanced culture of ancient Sri Lanka."
+    },
+    {
+      "question_number": 9,
+      "marks": 10,
+      "question": "Explain how Buddhism influenced Sri Lankan politics and society historically.",
+      "scheme_answer": "Buddhism has been central to Sri Lankan identity, legitimising kingship, influencing law and education, and shaping cultural norms. The sangha (monastic community) played an important role in education and social welfare. Buddhist revival movements in the 19th and 20th centuries also influenced nationalism and resistance to colonial cultural influence. Buddhism's role has been both unifying and, at times, entangled with political movements.",
+      "user_answer": "Buddhism has been a major part of Sri Lankan life, supporting kings and education. Revival movements also connected religion with national identity, especially during colonial times."
+    },
+    {
+      "question_number": 10,
+      "marks": 10,
+      "question": "Assess the economic transformation of Sri Lanka since independence and key challenges for development.",
+      "scheme_answer": "Since independence, Sri Lanka shifted from a plantation-export economy to more diversified activities, including industry and services, with mixed results. Post-independence state-led development, the open-economy reforms of the late 1970s, and investments in education improved human development indicators. Challenges include managing debt, regional disparities, post-war reconstruction, governance, and ensuring inclusive growth.",
+      "user_answer": "After independence the economy relied on plantations, then opened up in the 1970s which led to more industry and services. Education improved but the country faces debt and regional development problems."
+    }
+  ],
+  "marking_criteria": {
+    "10_marks": "Complete, accurate answer with detailed explanations and multiple relevant examples",
+    "8-9_marks": "Mostly complete answer with good explanations and appropriate examples, minor omissions",
+    "6-7_marks": "Satisfactory answer covering main points but lacking depth or complete examples",
+    "4-5_marks": "Basic understanding shown but significant gaps in explanation or examples",
+    "0-3_marks": "Incomplete or mostly incorrect answer with fundamental misunderstandings"
+  }
+}
