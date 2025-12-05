@@ -1,29 +1,76 @@
-# square-1-ai-ai
+# Ed-Tech RAG Pipeline
 
-AI experiments
+This project implements an end-to-end RAG (Retrieval-Augmented Generation) pipeline for an Ed-Tech platform. It supports ingestion of various media types (Images, Audio/Video, PDFs), processes them into chunks with metadata, stores them in Pinecone, and generates study packs (Questions, Mind Maps, Research Suggestions) using OpenAI.
 
----
+## Features
 
-## 📂 Folder Structure
+- **Ingestion**:
+  - OCR for images (using `pytesseract`)
+  - ASR for audio/video (using OpenAI Whisper API)
+  - PDF text extraction (using `pdfminer.six`)
+  - Metadata management (Lecture ID, Source Type, Timestamps, etc.)
+- **Processing**:
+  - Text cleaning and normalization
+  - Hybrid Chunking (Semantic + Fixed-size window)
+  - Embedding generation (OpenAI `text-embedding-3-large`)
+- **Vector Store**:
+  - Pinecone integration for storage and retrieval
+  - Metadata filtering by Lecture ID
+- **Generation**:
+  - Structured prompt building
+  - RAG-based generation of Questions, Mind Maps, and Research Suggestions
+  - Hallucination checking (Rule-based)
+  - JSON Post-processing and validation
 
-- `docs/` — research papers and supporting documents  
-- `src/` — proof of concept (POC) code and experiments  
+## Prerequisites
 
----
+- Python 3.10+
+- Tesseract OCR installed (`brew install tesseract` on Mac)
+- OpenAI API Key
+- Pinecone API Key
 
-## 🔍 Related Projects
+## Setup
 
-| Repo | What it is |
-|---|---|
-| [Yale-LILY / QMSum](https://github.com/Yale-LILY/QMSum) | A dataset for summarizing meetings by questions; useful for research in meeting summarization. |
-| [maszhongming / Effective_Extractive_Summarization](https://github.com/maszhongming/Effective_Extractive_Summarization) | Code exploring what extractive summarization methods work best for neural models. |
-| [ddemszky / classroom-transcript-analysis](https://github.com/ddemszky/classroom-transcript-analysis) | Analysis of classroom transcripts with labels about teacher and student talk. |
-| [SumnerLab / TalkMoves](https://github.com/SumnerLab/TalkMoves) | Dataset of math class transcripts annotated for teacher/student talk moves. |
-| [jsalsman / EduChat](https://github.com/jsalsman/EduChat) | An educational chatbot that guides learners using large language models. |
-| [chat-edu / v2](https://github.com/chat-edu/v2) | A learning platform with AI support for student progress and interaction. |
-| [AngusGLChen / LearningQ](https://github.com/AngusGLChen/LearningQ) | A dataset for generating educational questions. |
-| [google-research-datasets / MISeD](https://github.com/google-research-datasets/MISeD) | Dataset of meeting transcripts designed for information-seeking dialogue. |
-| [NYCU-NLP-Lab / E-QGen](https://github.com/NYCU-NLP-Lab/E-QGen) | A system for generating questions from lecture abstracts. |
-| [patil-suraj / question_generation](https://github.com/patil-suraj/question_generation) | Models for automatic question generation from text using transformers. |
+1.  **Clone the repository**
+2.  **Install dependencies**:
+    ```bash
+    pip install -r requirements.txt
+    ```
+3.  **Configure Environment**:
+    Create a `.env` file in the root directory:
+    ```env
+    OPENAI_API_KEY=your_openai_key
+    PINECONE_API_KEY=your_pinecone_key
+    PINECONE_ENV=us-east-1
+    ```
 
----
+## Usage
+
+The project provides a CLI entry point `main.py`.
+
+### Ingesting Content
+
+To ingest files for a lecture:
+
+```bash
+python main.py ingest --lecture_id "lecture_101" --files "/path/to/slides.pdf" "/path/to/audio.mp3"
+```
+
+### Generating Study Pack
+
+To generate a study pack for a lecture:
+
+```bash
+python main.py generate --lecture_id "lecture_101"
+```
+
+## Architecture
+
+The codebase follows Clean Architecture principles:
+
+- **`src/study_pack/api`**: Domain models and Service layer.
+- **`src/study_pack/ingestion`**: Adapters for file ingestion.
+- **`src/study_pack/processing`**: Core logic for text processing.
+- **`src/study_pack/vectorstore`**: Interface to Pinecone.
+- **`src/study_pack/retrieval`**: Logic for retrieving relevant context.
+- **`src/study_pack/generation`**: Logic for prompting and LLM interaction.
