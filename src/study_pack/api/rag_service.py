@@ -97,9 +97,7 @@ class RAGService:
         """
         print(f"Generating study pack for lecture {lecture_id}...")
         
-        # 1. Retrieve context (broad retrieval for general summary/questions)
-        # In a real app, we might do separate retrievals for questions vs mind map
-        # For now, let's get a good chunk of context.
+        # Retrieve context 
         retrieved_chunks = self.retriever.retrieve("main concepts summary key points", lecture_id, top_k=10)
         context = self.prompt_builder.build_context_string(retrieved_chunks)
         
@@ -114,24 +112,22 @@ class RAGService:
                 warnings=["No context found"]
             )
 
-        # 2. Generate Questions
+        # Generate Questions
         q_prompt = self.prompt_builder.build_questions_prompt(context)
         q_json = self.generator.generate(q_prompt)
         questions = self.postprocessor.process_questions(q_json)
         
-        # 3. Generate Mind Map
+        # Generate Mind Map
         m_prompt = self.prompt_builder.build_mindmap_prompt(context)
         m_json = self.generator.generate(m_prompt)
         mind_map = self.postprocessor.process_mind_map(m_json)
         
-        # 4. Generate Research Suggestions
+        # Generate Research Suggestions
         r_prompt = self.prompt_builder.build_research_prompt(context)
         r_json = self.generator.generate(r_prompt)
         research = self.postprocessor.process_research(r_json)
         
-        # 5. Hallucination Check
-        # We check the generated questions/answers against retrieved chunks
-        # Concatenate generated content for checking
+        # Hallucination Check
         generated_text = " ".join([q.question + " " + q.answer for q in questions])
         warnings = self.checker.check(generated_text, retrieved_chunks)
         

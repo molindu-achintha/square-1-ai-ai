@@ -34,7 +34,6 @@ class RetrievalResult(BaseModel):
 
 class StudyPackRequest(BaseModel):
     lecture_id: str
-    # Could add options here like "include_mindmap", "include_questions" etc.
 
 class GeneratedQuestion(BaseModel):
     question: str

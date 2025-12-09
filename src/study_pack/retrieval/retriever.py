@@ -16,10 +16,10 @@ class Retriever:
         """
         Retrieves relevant chunks for a query within a specific lecture.
         """
-        # 1. Embed query
+        # Embed query
         query_vector = self.embedder.embed_text(query)
         
-        # 2. Query Vector DB
+        # Query Vector DB
         results = self.repository.query(query_vector, top_k, lecture_id)
         
         return results

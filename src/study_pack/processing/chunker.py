@@ -16,8 +16,8 @@ class Chunker:
         """
         Splits content into chunks.
         """
-        # 1. Semantic Splitting (by headings or double newlines)
-        # Simple heuristic: split by double newlines which usually indicate paragraphs or sections
+        # Semantic Splitting 
+        # split by double newlines which usually indicate paragraphs or sections
         semantic_sections = re.split(r'\n\n+', content)
         
         chunks = []
@@ -27,7 +27,7 @@ class Chunker:
             if not section:
                 continue
                 
-            # 2. Fixed-size windowing on each semantic section
+            # Fixed-size windowing on each semantic section
             if len(section) <= self.chunk_size:
                 chunks.append(self._create_chunk(section, base_metadata, source))
             else:
@@ -36,9 +36,7 @@ class Chunker:
                 while start < len(section):
                     end = min(start + self.chunk_size, len(section))
                     
-                    # Try to find a space to break at to avoid cutting words
                     if end < len(section):
-                        # Look for last space in the window
                         last_space = section.rfind(' ', start, end)
                         if last_space != -1 and last_space > start:
                             end = last_space
@@ -52,13 +50,9 @@ class Chunker:
         return chunks
 
     def _create_chunk(self, content: str, base_metadata: Metadata, source: str) -> Chunk:
-        # Clone metadata to avoid shared reference issues if we modify it later
         # Pydantic copy
         new_metadata = base_metadata.model_copy(deep=True)
-        # We need a new unique chunk_id for each chunk, but the base metadata has one.
-        # Ideally, the base metadata passed here shouldn't have a chunk_id yet, or we overwrite it.
-        # But our Metadata model requires chunk_id.
-        # Let's generate a new suffix or just new ID.
+        # generate a new suffix or just new ID.
         import uuid
         new_metadata.chunk_id = str(uuid.uuid4())
         

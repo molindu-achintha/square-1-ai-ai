@@ -19,13 +19,12 @@ class PineconeRepository:
             if not chunk.embedding:
                 continue
                 
-            # Flatten metadata for Pinecone (it only supports primitive types)
-            # We need to be careful with nested dicts or None values
+            # Flatten metadata for Pinecone 
             meta = {
                 "lecture_id": chunk.metadata.lecture_id,
                 "source_type": chunk.metadata.source_type.value,
                 "chunk_id": chunk.metadata.chunk_id,
-                "content": chunk.content, # Storing content in metadata for retrieval
+                "content": chunk.content, 
                 "source": chunk.source
             }
             
@@ -45,7 +44,7 @@ class PineconeRepository:
                 "metadata": meta
             })
             
-        # Batch upsert (Pinecone recommends batches of 100 or so)
+        # Batch upsert 
         batch_size = 100
         for i in range(0, len(vectors), batch_size):
             batch = vectors[i:i + batch_size]

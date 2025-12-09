@@ -10,9 +10,9 @@ class Settings(BaseSettings):
     PINECONE_API_KEY: str
     
     # Pinecone Config
-    PINECONE_ENV: str = "us-east-1"  # Default, can be overridden
+    PINECONE_ENV: str = "us-east-1"  
     PINECONE_INDEX_NAME: str = "edtech-rag-index"
-    PINECONE_DIMENSION: int = 3072 # text-embedding-3-large dimension
+    PINECONE_DIMENSION: int = 3072 
     
     # Model Config
     EMBEDDING_MODEL: str = "text-embedding-3-large"

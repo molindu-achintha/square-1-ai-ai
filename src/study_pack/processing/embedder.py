@@ -23,8 +23,6 @@ class Embedder:
         """
         Embeds a batch of strings.
         """
-        # OpenAI has a limit on batch size, but for simplicity we assume reasonable batch sizes here.
-        # In production, you'd batch this further if texts list is huge.
         clean_texts = [t.replace("\n", " ") for t in texts]
         response = self.client.embeddings.create(input=clean_texts, model=self.model)
         return [data.embedding for data in response.data]

@@ -27,15 +27,8 @@ class ASRTranscriber:
                     timestamp_granularities=["segment"]
                 )
             
-            # We can either return the full text or segments. 
-            # For RAG, segments with timestamps are often better, but let's stick to the requested structure.
-            # We will return segments as separate chunks if possible, or one big chunk.
-            # The user requirement says "convert audio/video to transcript".
-            # Let's return segments to allow better timestamp mapping.
-            
             results = []
             
-            # If verbose_json is used, we get segments
             if hasattr(transcript, 'segments'):
                 for segment in transcript.segments:
                     metadata = MetadataManager.create_metadata(
@@ -51,7 +44,6 @@ class ASRTranscriber:
                         "source": os.path.basename(file_path)
                     })
             else:
-                # Fallback for simple text response
                 metadata = MetadataManager.create_metadata(
                     lecture_id=lecture_id,
                     source_type=SourceType.ASR,
