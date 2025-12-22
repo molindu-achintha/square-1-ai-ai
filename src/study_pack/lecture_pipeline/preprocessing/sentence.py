@@ -6,21 +6,13 @@ Handles punctuation restoration, sentence splitting, and capitalization.
 import re
 from typing import List, Optional
 
-# Try to import nltk for sentence tokenization
-try:
-    import nltk
-    from nltk.tokenize import sent_tokenize
-    NLTK_AVAILABLE = True
-except ImportError:
-    NLTK_AVAILABLE = False
-    print("Warning: nltk not available, using simple sentence splitting")
+import nltk
+from nltk.tokenize import sent_tokenize
+
 
 
 def ensure_nltk_data():
     """Download required NLTK data if not present."""
-    if not NLTK_AVAILABLE:
-        return
-    
     try:
         nltk.data.find("tokenizers/punkt")
     except LookupError:

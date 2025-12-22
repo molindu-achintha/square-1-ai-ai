@@ -1843,7 +1843,7 @@
     }
   ],
   "metadata": {
-    "source_file": "preprocessing_output.json",
+    "source_file": "1_preprocessed_chunks.json",
     "total_chunks": 5,
     "total_sentences": 19,
     "processing": {

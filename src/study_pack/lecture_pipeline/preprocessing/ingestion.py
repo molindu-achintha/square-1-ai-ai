@@ -38,7 +38,7 @@ def detect_format(file_path: Union[str, Path]) -> str:
     elif extension == ".json":
         return "json"
     
-    # Try to detect from content if extension is not conclusive
+    # Detect from content if extension is not conclusive
     try:
         with open(path, "r", encoding="utf-8") as f:
             content = f.read(1000)

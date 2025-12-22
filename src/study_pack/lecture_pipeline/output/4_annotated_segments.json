@@ -1,0 +1,42 @@
+{
+  "segments": [
+    {
+      "segment_id": 0,
+      "speaker": "unknown",
+      "text": "would be two x as you? can see on the board the slope of the tangent line gives us the derivative? can anyone tell me what the derivative of x cubed? would be. Exactly the power rule tells us to bring down the exponent. and subtract one now lets solve a more complex problem suppose we. have f of x equals x squared plus three x minus five? what is the derivative first we apply the power rule to each term the derivative of x squared? is two x the derivative of three x?",
+      "chunks": [
+        1,
+        3
+      ],
+      "subject_tags": [
+        "MATH"
+      ],
+      "rhetorical_roles": [
+        "EXAMPLE"
+      ],
+      "visual_ref": true,
+      "external_references": [],
+      "domain_concepts": [
+        "derivative",
+        "exponent",
+        "tangent"
+      ],
+      "confidence": null,
+      "boundary_tags": [
+        "NEW_LECTURE"
+      ],
+      "instructional": true
+    }
+  ],
+  "metadata": {
+    "source_file": "3_segmented_filtered.json",
+    "total_segments": 1,
+    "processing": {
+      "rhetorical_enrichment": true,
+      "visual_annotation": true,
+      "external_refs": true,
+      "domain_concepts": true,
+      "embeddings_enabled": false
+    }
+  }
+}
