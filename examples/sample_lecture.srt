@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:05,000
+Teacher: Welcome everyone, today we're going to discuss linear algebra
+
+2
+00:00:05,500 --> 00:00:12,000
+Teacher: Specifically we'll cover matrix multiplication and its applications
+
+3
+00:00:12,500 --> 00:00:20,000
+Teacher: As you can see on this slide, a matrix is a rectangular array of numbers
+
+4
+00:00:20,500 --> 00:00:28,000
+Teacher: Let me define what we mean by matrix multiplication
+
+5
+00:00:28,500 --> 00:00:35,000
+Teacher: To multiply two matrices you take the dot product of rows and columns
+
+6
+00:00:35,500 --> 00:00:42,000
+Student: Can you show an example of how this works
+
+7
+00:00:42,500 --> 00:00:50,000
+Teacher: Of course, let me calculate this step by step
+
+8
+00:00:50,500 --> 00:00:58,000
+Teacher: Looking at this figure, you can see how the elements combine
+
+9
+00:00:58,500 --> 00:01:05,000
+Teacher: The assignment on matrix operations is due next monday
+
+10
+00:01:05,500 --> 00:01:12,000
+Teacher: Make sure your microphone is working if you have questions

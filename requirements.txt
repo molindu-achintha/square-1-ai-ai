@@ -1,9 +1,0 @@
-openai
-pinecone-client
-python-dotenv
-pydantic
-pydantic-settings
-numpy
-pytesseract
-Pillow
-pdfminer.six

@@ -1,0 +1,278 @@
+{
+    "chunks": [
+        {
+            "chunk_id": 0,
+            "speaker": "teacher",
+            "text": "Good morning everyone. Today we will explore the concept of limits. The limit is a fundamental concept in calculus, so lets define it properly. We say that the limit of f of x as x approaches a equals L.",
+            "sentences": [
+                {
+                    "text": "Good morning everyone.",
+                    "tokens": [
+                        "Good",
+                        "morning",
+                        "everyone",
+                        "."
+                    ]
+                },
+                {
+                    "text": "Today we will explore the concept of limits.",
+                    "tokens": [
+                        "Today",
+                        "we",
+                        "will",
+                        "explore",
+                        "the",
+                        "concept",
+                        "of",
+                        "limits",
+                        "."
+                    ]
+                },
+                {
+                    "text": "The limit is a fundamental concept in calculus, so lets define it properly.",
+                    "tokens": [
+                        "The",
+                        "limit",
+                        "is",
+                        "a",
+                        "fundamental",
+                        "concept",
+                        "in",
+                        "calculus",
+                        ",",
+                        "so",
+                        "lets",
+                        "define",
+                        "it",
+                        "properly",
+                        "."
+                    ]
+                },
+                {
+                    "text": "We say that the limit of f of x as x approaches a equals L.",
+                    "tokens": [
+                        "We",
+                        "say",
+                        "that",
+                        "the",
+                        "limit",
+                        "of",
+                        "f",
+                        "of",
+                        "x",
+                        "as",
+                        "x",
+                        "approaches",
+                        "a",
+                        "equals",
+                        "L",
+                        "."
+                    ]
+                }
+            ],
+            "tags": [
+                "INSTRUCTIONAL"
+            ],
+            "visual_ref": false,
+            "confidence": null
+        },
+        {
+            "chunk_id": 1,
+            "speaker": "teacher",
+            "text": "As you can see in this graph the function gets closer and closer to the value L.",
+            "sentences": [
+                {
+                    "text": "As you can see in this graph the function gets closer and closer to the value L.",
+                    "tokens": [
+                        "As",
+                        "you",
+                        "can",
+                        "see",
+                        "in",
+                        "this",
+                        "graph",
+                        "the",
+                        "function",
+                        "gets",
+                        "closer",
+                        "and",
+                        "closer",
+                        "to",
+                        "the",
+                        "value",
+                        "L",
+                        "."
+                    ]
+                }
+            ],
+            "tags": [
+                "INSTRUCTIONAL",
+                "VISUAL_DEPENDENT"
+            ],
+            "visual_ref": true,
+            "confidence": null
+        },
+        {
+            "chunk_id": 2,
+            "speaker": "student",
+            "text": "Can you explain how to calculate a limit step by step?",
+            "sentences": [
+                {
+                    "text": "Can you explain how to calculate a limit step by step?",
+                    "tokens": [
+                        "Can",
+                        "you",
+                        "explain",
+                        "how",
+                        "to",
+                        "calculate",
+                        "a",
+                        "limit",
+                        "step",
+                        "by",
+                        "step",
+                        "?"
+                    ]
+                }
+            ],
+            "tags": [
+                "INSTRUCTIONAL"
+            ],
+            "visual_ref": false,
+            "confidence": null
+        },
+        {
+            "chunk_id": 3,
+            "speaker": "teacher",
+            "text": "Certainly, first you substitute the value directly into the function. If that gives you a defined value then that is your limit. But if you get an indeterminate form like zero over zero then you need to simplify.",
+            "sentences": [
+                {
+                    "text": "Certainly, first you substitute the value directly into the function.",
+                    "tokens": [
+                        "Certainly",
+                        ",",
+                        "first",
+                        "you",
+                        "substitute",
+                        "the",
+                        "value",
+                        "directly",
+                        "into",
+                        "the",
+                        "function",
+                        "."
+                    ]
+                },
+                {
+                    "text": "If that gives you a defined value then that is your limit.",
+                    "tokens": [
+                        "If",
+                        "that",
+                        "gives",
+                        "you",
+                        "a",
+                        "defined",
+                        "value",
+                        "then",
+                        "that",
+                        "is",
+                        "your",
+                        "limit",
+                        "."
+                    ]
+                },
+                {
+                    "text": "But if you get an indeterminate form like zero over zero then you need to simplify.",
+                    "tokens": [
+                        "But",
+                        "if",
+                        "you",
+                        "get",
+                        "an",
+                        "indeterminate",
+                        "form",
+                        "like",
+                        "zero",
+                        "over",
+                        "zero",
+                        "then",
+                        "you",
+                        "need",
+                        "to",
+                        "simplify",
+                        "."
+                    ]
+                }
+            ],
+            "tags": [
+                "INSTRUCTIONAL"
+            ],
+            "visual_ref": false,
+            "confidence": null
+        },
+        {
+            "chunk_id": 4,
+            "speaker": "teacher",
+            "text": "The quiz on limits will be held on wednesday, so make sure to review chapter two. Please check that the audio is working properly before class.",
+            "sentences": [
+                {
+                    "text": "The quiz on limits will be held on wednesday, so make sure to review chapter two.",
+                    "tokens": [
+                        "The",
+                        "quiz",
+                        "on",
+                        "limits",
+                        "will",
+                        "be",
+                        "held",
+                        "on",
+                        "wednesday",
+                        ",",
+                        "so",
+                        "make",
+                        "sure",
+                        "to",
+                        "review",
+                        "chapter",
+                        "two",
+                        "."
+                    ]
+                },
+                {
+                    "text": "Please check that the audio is working properly before class.",
+                    "tokens": [
+                        "Please",
+                        "check",
+                        "that",
+                        "the",
+                        "audio",
+                        "is",
+                        "working",
+                        "properly",
+                        "before",
+                        "class",
+                        "."
+                    ]
+                }
+            ],
+            "tags": [
+                "ADMIN",
+                "TECH",
+                "NON_INSTRUCTIONAL"
+            ],
+            "visual_ref": false,
+            "confidence": null
+        }
+    ],
+    "metadata": {
+        "source_file": "sample_lecture.json",
+        "source_format": "json",
+        "total_segments": 10,
+        "total_sentences": 11,
+        "processing": {
+            "lemmatization_enabled": false,
+            "timestamps_preserved": false,
+            "chunk_size_range": "3-5"
+        }
+    }
+}

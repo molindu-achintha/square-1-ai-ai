@@ -1,0 +1,24 @@
+today we learn derivatives uh so first can you hear me okay
+the exam will be next friday so make sure you submit your assignment before the deadline
+a derivative measures rate of change
+let me define it more precisely
+the derivative of a function f at a point x is the limit as h approaches zero of f of x plus h minus f of x divided by h
+so first you calculate the difference quotient and then you take the limit
+lets look at an example
+consider f of x equals x squared
+um the derivative would be two x
+as you can see on the board the slope of the tangent line gives us the derivative
+can anyone tell me what the derivative of x cubed would be
+Student: is it three x squared
+exactly right the power rule tells us to bring down the exponent and subtract one
+now lets solve a more complex problem
+okay so suppose we have f of x equals x squared plus three x minus five
+what is the derivative
+first we apply the power rule to each term
+the derivative of x squared is two x
+the derivative of three x is just three
+and the derivative of a constant is zero
+so the final answer is two x plus three
+any questions about this example
+remember the exam will cover all material from chapter one through chapter five
+make sure you review the homework problems

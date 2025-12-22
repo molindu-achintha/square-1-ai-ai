@@ -1,0 +1,64 @@
+{
+    "segments": [
+        {
+            "speaker": "teacher",
+            "start": 0.0,
+            "end": 8.5,
+            "text": "Good morning everyone uh today we will explore the concept of limits"
+        },
+        {
+            "speaker": "teacher",
+            "start": 9.0,
+            "end": 18.0,
+            "text": "The limit is like a fundamental concept in calculus so lets define it properly"
+        },
+        {
+            "speaker": "teacher",
+            "start": 18.5,
+            "end": 28.0,
+            "text": "We say that the limit of f of x as x approaches a equals L"
+        },
+        {
+            "speaker": "teacher",
+            "start": 28.5,
+            "end": 40.0,
+            "text": "As you can see in this graph the function gets closer and closer to the value L"
+        },
+        {
+            "speaker": "student",
+            "start": 40.5,
+            "end": 48.0,
+            "text": "Can you explain how to calculate a limit step by step"
+        },
+        {
+            "speaker": "teacher",
+            "start": 48.5,
+            "end": 60.0,
+            "text": "Certainly so first you substitute the value directly into the function"
+        },
+        {
+            "speaker": "teacher",
+            "start": 60.5,
+            "end": 72.0,
+            "text": "If that gives you a defined value then that is your limit"
+        },
+        {
+            "speaker": "teacher",
+            "start": 72.5,
+            "end": 85.0,
+            "text": "But if you get an indeterminate form like zero over zero then you need to simplify"
+        },
+        {
+            "speaker": "teacher",
+            "start": 85.5,
+            "end": 95.0,
+            "text": "The quiz on limits will be held on wednesday so make sure to review chapter two"
+        },
+        {
+            "speaker": "teacher",
+            "start": 95.5,
+            "end": 105.0,
+            "text": "Please check that the audio is working properly before class"
+        }
+    ]
+}
