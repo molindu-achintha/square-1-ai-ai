@@ -1,0 +1,320 @@
+{
+    "chunks": [
+        {
+            "chunk_id": 0,
+            "speaker": "teacher",
+            "text": "Today we learn derivatives. They measure the rate of change of a function. Let me define it properly. The derivative of f at x is defined as the limit as h approaches zero.",
+            "sentences": [
+                {
+                    "text": "Today we learn derivatives.",
+                    "tokens": [
+                        "Today",
+                        "we",
+                        "learn",
+                        "derivatives",
+                        "."
+                    ]
+                },
+                {
+                    "text": "They measure the rate of change of a function.",
+                    "tokens": [
+                        "They",
+                        "measure",
+                        "the",
+                        "rate",
+                        "of",
+                        "change",
+                        "of",
+                        "a",
+                        "function",
+                        "."
+                    ]
+                },
+                {
+                    "text": "Let me define it properly.",
+                    "tokens": [
+                        "Let",
+                        "me",
+                        "define",
+                        "it",
+                        "properly",
+                        "."
+                    ]
+                },
+                {
+                    "text": "The derivative of f at x is defined as the limit as h approaches zero.",
+                    "tokens": [
+                        "The",
+                        "derivative",
+                        "of",
+                        "f",
+                        "at",
+                        "x",
+                        "is",
+                        "defined",
+                        "as",
+                        "the",
+                        "limit",
+                        "as",
+                        "h",
+                        "approaches",
+                        "zero",
+                        "."
+                    ]
+                }
+            ],
+            "tags": [
+                "INSTRUCTIONAL"
+            ],
+            "visual_ref": false,
+            "confidence": null
+        },
+        {
+            "chunk_id": 1,
+            "speaker": "teacher",
+            "text": "As you can see on this graph, the slope of the tangent line gives us the derivative. Let's solve an example. Consider f of x equals x squared.",
+            "sentences": [
+                {
+                    "text": "As you can see on this graph, the slope of the tangent line gives us the derivative.",
+                    "tokens": [
+                        "As",
+                        "you",
+                        "can",
+                        "see",
+                        "on",
+                        "this",
+                        "graph",
+                        ",",
+                        "the",
+                        "slope",
+                        "of",
+                        "the",
+                        "tangent",
+                        "line",
+                        "gives",
+                        "us",
+                        "the",
+                        "derivative",
+                        "."
+                    ]
+                },
+                {
+                    "text": "Let's solve an example.",
+                    "tokens": [
+                        "Let's",
+                        "solve",
+                        "an",
+                        "example",
+                        "."
+                    ]
+                },
+                {
+                    "text": "Consider f of x equals x squared.",
+                    "tokens": [
+                        "Consider",
+                        "f",
+                        "of",
+                        "x",
+                        "equals",
+                        "x",
+                        "squared",
+                        "."
+                    ]
+                }
+            ],
+            "tags": [
+                "INSTRUCTIONAL",
+                "VISUAL_DEPENDENT"
+            ],
+            "visual_ref": true,
+            "confidence": null
+        },
+        {
+            "chunk_id": 2,
+            "speaker": "student",
+            "text": "Is the derivative of x cubed equal to three x squared?",
+            "sentences": [
+                {
+                    "text": "Is the derivative of x cubed equal to three x squared?",
+                    "tokens": [
+                        "Is",
+                        "the",
+                        "derivative",
+                        "of",
+                        "x",
+                        "cubed",
+                        "equal",
+                        "to",
+                        "three",
+                        "x",
+                        "squared",
+                        "?"
+                    ]
+                }
+            ],
+            "tags": [],
+            "visual_ref": false,
+            "confidence": null
+        },
+        {
+            "chunk_id": 3,
+            "speaker": "teacher",
+            "text": "Exactly right. The power rule tells us to bring down the exponent and subtract one. Please review chapter 3 for more examples. The assignment is due next friday.",
+            "sentences": [
+                {
+                    "text": "Exactly right.",
+                    "tokens": [
+                        "Exactly",
+                        "right",
+                        "."
+                    ]
+                },
+                {
+                    "text": "The power rule tells us to bring down the exponent and subtract one.",
+                    "tokens": [
+                        "The",
+                        "power",
+                        "rule",
+                        "tells",
+                        "us",
+                        "to",
+                        "bring",
+                        "down",
+                        "the",
+                        "exponent",
+                        "and",
+                        "subtract",
+                        "one",
+                        "."
+                    ]
+                },
+                {
+                    "text": "Please review chapter 3 for more examples.",
+                    "tokens": [
+                        "Please",
+                        "review",
+                        "chapter",
+                        "3",
+                        "for",
+                        "more",
+                        "examples",
+                        "."
+                    ]
+                },
+                {
+                    "text": "The assignment is due next friday.",
+                    "tokens": [
+                        "The",
+                        "assignment",
+                        "is",
+                        "due",
+                        "next",
+                        "friday",
+                        "."
+                    ]
+                }
+            ],
+            "tags": [
+                "INSTRUCTIONAL",
+                "ADMIN"
+            ],
+            "visual_ref": false,
+            "confidence": null
+        },
+        {
+            "chunk_id": 4,
+            "speaker": "teacher",
+            "text": "In chemistry, water has the formula H2O. The reaction between sodium and chlorine produces NaCl. The velocity is 10 meters per second.",
+            "sentences": [
+                {
+                    "text": "In chemistry, water has the formula H2O.",
+                    "tokens": [
+                        "In",
+                        "chemistry",
+                        ",",
+                        "water",
+                        "has",
+                        "the",
+                        "formula",
+                        "H2O",
+                        "."
+                    ]
+                },
+                {
+                    "text": "The reaction between sodium and chlorine produces NaCl.",
+                    "tokens": [
+                        "The",
+                        "reaction",
+                        "between",
+                        "sodium",
+                        "and",
+                        "chlorine",
+                        "produces",
+                        "NaCl",
+                        "."
+                    ]
+                },
+                {
+                    "text": "The velocity is 10 meters per second.",
+                    "tokens": [
+                        "The",
+                        "velocity",
+                        "is",
+                        "10",
+                        "meters",
+                        "per",
+                        "second",
+                        "."
+                    ]
+                }
+            ],
+            "tags": [
+                "INSTRUCTIONAL"
+            ],
+            "visual_ref": false,
+            "confidence": null
+        },
+        {
+            "chunk_id": 5,
+            "speaker": "teacher",
+            "text": "To summarize what we learned today: derivatives measure rate of change, and the power rule is your main tool for polynomial functions.",
+            "sentences": [
+                {
+                    "text": "To summarize what we learned today: derivatives measure rate of change, and the power rule is your main tool for polynomial functions.",
+                    "tokens": [
+                        "To",
+                        "summarize",
+                        "what",
+                        "we",
+                        "learned",
+                        "today",
+                        ":",
+                        "derivatives",
+                        "measure",
+                        "rate",
+                        "of",
+                        "change",
+                        ",",
+                        "and",
+                        "the",
+                        "power",
+                        "rule",
+                        "is",
+                        "your",
+                        "main",
+                        "tool",
+                        "for",
+                        "polynomial",
+                        "functions",
+                        "."
+                    ]
+                }
+            ],
+            "tags": [
+                "INSTRUCTIONAL"
+            ],
+            "visual_ref": false,
+            "confidence": null
+        }
+    ]
+}
