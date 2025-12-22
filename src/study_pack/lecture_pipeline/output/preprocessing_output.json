@@ -1,0 +1,429 @@
+{
+  "chunks": [
+    {
+      "chunk_id": 0,
+      "speaker": "unknown",
+      "text": "Today we learn derivatives so first. can you hear me okay the exam? will be next friday so make sure you submit your assignment before the deadline a derivative measures rate of change let me define it more precisely the derivative of a function f at a point x? is the limit as h approaches zero of f of x plus h minus f of x divided by h? so first you calculate the difference quotient and then you take the limit lets look at an example consider f of x equals x squared the derivative.",
+      "sentences": [
+        {
+          "text": "Today we learn derivatives so first.",
+          "tokens": [
+            "Today",
+            "we",
+            "learn",
+            "derivatives",
+            "so",
+            "first",
+            "."
+          ]
+        },
+        {
+          "text": "can you hear me okay the exam?",
+          "tokens": [
+            "can",
+            "you",
+            "hear",
+            "me",
+            "okay",
+            "the",
+            "exam",
+            "?"
+          ]
+        },
+        {
+          "text": "will be next friday so make sure you submit your assignment before the deadline a derivative measures rate of change let me define it more precisely the derivative of a function f at a point x?",
+          "tokens": [
+            "will",
+            "be",
+            "next",
+            "friday",
+            "so",
+            "make",
+            "sure",
+            "you",
+            "submit",
+            "your",
+            "assignment",
+            "before",
+            "the",
+            "deadline",
+            "a",
+            "derivative",
+            "measures",
+            "rate",
+            "of",
+            "change",
+            "let",
+            "me",
+            "define",
+            "it",
+            "more",
+            "precisely",
+            "the",
+            "derivative",
+            "of",
+            "a",
+            "function",
+            "f",
+            "at",
+            "a",
+            "point",
+            "x",
+            "?"
+          ]
+        },
+        {
+          "text": "is the limit as h approaches zero of f of x plus h minus f of x divided by h?",
+          "tokens": [
+            "is",
+            "the",
+            "limit",
+            "as",
+            "h",
+            "approaches",
+            "zero",
+            "of",
+            "f",
+            "of",
+            "x",
+            "plus",
+            "h",
+            "minus",
+            "f",
+            "of",
+            "x",
+            "divided",
+            "by",
+            "h",
+            "?"
+          ]
+        },
+        {
+          "text": "so first you calculate the difference quotient and then you take the limit lets look at an example consider f of x equals x squared the derivative.",
+          "tokens": [
+            "so",
+            "first",
+            "you",
+            "calculate",
+            "the",
+            "difference",
+            "quotient",
+            "and",
+            "then",
+            "you",
+            "take",
+            "the",
+            "limit",
+            "lets",
+            "look",
+            "at",
+            "an",
+            "example",
+            "consider",
+            "f",
+            "of",
+            "x",
+            "equals",
+            "x",
+            "squared",
+            "the",
+            "derivative",
+            "."
+          ]
+        }
+      ],
+      "tags": [
+        "ADMIN",
+        "INSTRUCTIONAL"
+      ],
+      "visual_ref": false,
+      "confidence": null
+    },
+    {
+      "chunk_id": 1,
+      "speaker": "unknown",
+      "text": "would be two x as you? can see on the board the slope of the tangent line gives us the derivative? can anyone tell me what the derivative of x cubed? would be.",
+      "sentences": [
+        {
+          "text": "would be two x as you?",
+          "tokens": [
+            "would",
+            "be",
+            "two",
+            "x",
+            "as",
+            "you",
+            "?"
+          ]
+        },
+        {
+          "text": "can see on the board the slope of the tangent line gives us the derivative?",
+          "tokens": [
+            "can",
+            "see",
+            "on",
+            "the",
+            "board",
+            "the",
+            "slope",
+            "of",
+            "the",
+            "tangent",
+            "line",
+            "gives",
+            "us",
+            "the",
+            "derivative",
+            "?"
+          ]
+        },
+        {
+          "text": "can anyone tell me what the derivative of x cubed?",
+          "tokens": [
+            "can",
+            "anyone",
+            "tell",
+            "me",
+            "what",
+            "the",
+            "derivative",
+            "of",
+            "x",
+            "cubed",
+            "?"
+          ]
+        },
+        {
+          "text": "would be.",
+          "tokens": [
+            "would",
+            "be",
+            "."
+          ]
+        }
+      ],
+      "tags": [
+        "VISUAL_DEPENDENT"
+      ],
+      "visual_ref": true,
+      "confidence": null
+    },
+    {
+      "chunk_id": 2,
+      "speaker": "student",
+      "text": "Is it three x squared.",
+      "sentences": [
+        {
+          "text": "Is it three x squared.",
+          "tokens": [
+            "Is",
+            "it",
+            "three",
+            "x",
+            "squared",
+            "."
+          ]
+        }
+      ],
+      "tags": [],
+      "visual_ref": false,
+      "confidence": null
+    },
+    {
+      "chunk_id": 3,
+      "speaker": "unknown",
+      "text": "Exactly the power rule tells us to bring down the exponent. and subtract one now lets solve a more complex problem suppose we. have f of x equals x squared plus three x minus five? what is the derivative first we apply the power rule to each term the derivative of x squared? is two x the derivative of three x?",
+      "sentences": [
+        {
+          "text": "Exactly the power rule tells us to bring down the exponent.",
+          "tokens": [
+            "Exactly",
+            "the",
+            "power",
+            "rule",
+            "tells",
+            "us",
+            "to",
+            "bring",
+            "down",
+            "the",
+            "exponent",
+            "."
+          ]
+        },
+        {
+          "text": "and subtract one now lets solve a more complex problem suppose we.",
+          "tokens": [
+            "and",
+            "subtract",
+            "one",
+            "now",
+            "lets",
+            "solve",
+            "a",
+            "more",
+            "complex",
+            "problem",
+            "suppose",
+            "we",
+            "."
+          ]
+        },
+        {
+          "text": "have f of x equals x squared plus three x minus five?",
+          "tokens": [
+            "have",
+            "f",
+            "of",
+            "x",
+            "equals",
+            "x",
+            "squared",
+            "plus",
+            "three",
+            "x",
+            "minus",
+            "five",
+            "?"
+          ]
+        },
+        {
+          "text": "what is the derivative first we apply the power rule to each term the derivative of x squared?",
+          "tokens": [
+            "what",
+            "is",
+            "the",
+            "derivative",
+            "first",
+            "we",
+            "apply",
+            "the",
+            "power",
+            "rule",
+            "to",
+            "each",
+            "term",
+            "the",
+            "derivative",
+            "of",
+            "x",
+            "squared",
+            "?"
+          ]
+        },
+        {
+          "text": "is two x the derivative of three x?",
+          "tokens": [
+            "is",
+            "two",
+            "x",
+            "the",
+            "derivative",
+            "of",
+            "three",
+            "x",
+            "?"
+          ]
+        }
+      ],
+      "tags": [
+        "INSTRUCTIONAL"
+      ],
+      "visual_ref": false,
+      "confidence": null
+    },
+    {
+      "chunk_id": 4,
+      "speaker": "unknown",
+      "text": "is just three and the derivative of a constant? is zero so the final answer? is two x plus three any questions about this example remember the exam? will cover all material from chapter one through chapter five make sure you review the homework problems.",
+      "sentences": [
+        {
+          "text": "is just three and the derivative of a constant?",
+          "tokens": [
+            "is",
+            "just",
+            "three",
+            "and",
+            "the",
+            "derivative",
+            "of",
+            "a",
+            "constant",
+            "?"
+          ]
+        },
+        {
+          "text": "is zero so the final answer?",
+          "tokens": [
+            "is",
+            "zero",
+            "so",
+            "the",
+            "final",
+            "answer",
+            "?"
+          ]
+        },
+        {
+          "text": "is two x plus three any questions about this example remember the exam?",
+          "tokens": [
+            "is",
+            "two",
+            "x",
+            "plus",
+            "three",
+            "any",
+            "questions",
+            "about",
+            "this",
+            "example",
+            "remember",
+            "the",
+            "exam",
+            "?"
+          ]
+        },
+        {
+          "text": "will cover all material from chapter one through chapter five make sure you review the homework problems.",
+          "tokens": [
+            "will",
+            "cover",
+            "all",
+            "material",
+            "from",
+            "chapter",
+            "one",
+            "through",
+            "chapter",
+            "five",
+            "make",
+            "sure",
+            "you",
+            "review",
+            "the",
+            "homework",
+            "problems",
+            "."
+          ]
+        }
+      ],
+      "tags": [
+        "ADMIN",
+        "INSTRUCTIONAL"
+      ],
+      "visual_ref": false,
+      "confidence": null
+    }
+  ],
+  "metadata": {
+    "source_file": "sample_lecture.txt",
+    "source_format": "txt",
+    "total_segments": 24,
+    "total_sentences": 19,
+    "processing": {
+      "lemmatization_enabled": false,
+      "timestamps_preserved": false,
+      "chunk_size_range": "3-5"
+    }
+  }
+}
