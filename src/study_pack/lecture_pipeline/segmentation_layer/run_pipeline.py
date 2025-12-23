@@ -16,31 +16,15 @@ from .chunk_merger import merge_chunks_to_segments
 
 
 class SegmentationPipeline:
-    """
-    Main pipeline class for segmentation layer processing.
-    Processes enriched chunks and produces instructional segments.
-    """
+    """Main pipeline class for segmentation layer processing."""
     
     def __init__(self, config: Optional[SegmentationConfig] = None):
-        """
-        Initialize the pipeline with configuration.
-        
-        Args:
-            config: Segmentation configuration, uses default if not provided
-        """
+        """Initialize the pipeline with configuration."""
         self.config = config or DEFAULT_SEGMENTATION_CONFIG
         self._last_output = None
     
     def process_chunks(self, chunks: List[EnrichedChunk]) -> SegmentationOutput:
-        """
-        Process enriched chunks through the complete segmentation pipeline.
-        
-        Args:
-            chunks: List of enriched chunks from linguistic layer
-            
-        Returns:
-            SegmentationOutput with segments and filtered chunks
-        """
+        """Process enriched chunks through the complete segmentation pipeline."""
         print(f"Processing {len(chunks)} enriched chunks")
         
         # Stage 1: Instructional filtering
@@ -55,7 +39,6 @@ class SegmentationPipeline:
         print("Stage 3: Merging chunks into segments")
         segments = merge_chunks_to_segments(annotated_chunks, self.config)
         
-        # Build output
         output = SegmentationOutput(
             segments=segments,
             filtered_chunks=filtered,
@@ -71,26 +54,16 @@ class SegmentationPipeline:
         
         self._last_output = output
         print(f"Pipeline complete: {len(segments)} segments, {len(filtered)} filtered")
-        
         return output
     
     def process_file(self, file_path: Union[str, Path]) -> SegmentationOutput:
-        """
-        Process a JSON file containing enriched chunks.
-        
-        Args:
-            file_path: Path to input JSON file
-            
-        Returns:
-            SegmentationOutput with segments and filtered chunks
-        """
+        """Process a JSON file containing enriched chunks."""
         path = Path(file_path)
         print(f"Processing file: {path.name}")
         
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
         
-        # Handle different input structures
         if isinstance(data, list):
             chunk_data = data
         elif isinstance(data, dict):
@@ -101,27 +74,15 @@ class SegmentationPipeline:
         else:
             raise ValueError("Invalid input format")
         
-        # Parse enriched chunks
         chunks = [EnrichedChunk.from_dict(c) for c in chunk_data]
-        
         print(f"Loaded {len(chunks)} chunks from file")
         
-        # Process chunks
         output = self.process_chunks(chunks)
         output.source_file = str(path.name)
-        
         return output
     
     def to_json(self, output: Optional[SegmentationOutput] = None) -> str:
-        """
-        Convert output to JSON string.
-        
-        Args:
-            output: SegmentationOutput to convert, uses last output if not provided
-            
-        Returns:
-            JSON string representation
-        """
+        """Convert output to JSON string."""
         if output is None:
             output = self._last_output
         
@@ -135,16 +96,7 @@ class SegmentationPipeline:
         output_path: Union[str, Path],
         output: Optional[SegmentationOutput] = None
     ) -> Path:
-        """
-        Save output to a JSON file.
-        
-        Args:
-            output_path: Path to save the output
-            output: SegmentationOutput to save, uses last output if not provided
-            
-        Returns:
-            Path to the saved file
-        """
+        """Save output to a JSON file."""
         if output is None:
             output = self._last_output
         
@@ -162,48 +114,28 @@ class SegmentationPipeline:
 
 
 def main():
-    """
-    CLI entry point for the segmentation pipeline.
-    Usage: python -m src.study_pack.lecture_pipeline.segmentation_layer.run_pipeline <input_file> [output_file]
-    """
+    """CLI entry point for the segmentation pipeline."""
     if len(sys.argv) < 2:
         print("Usage: python -m src.study_pack.lecture_pipeline.segmentation_layer.run_pipeline <input_file> [output_file]")
-        print("")
-        print("Arguments:")
-        print("  input_file   Path to enriched chunks JSON file")
-        print("  output_file  Optional path for output segments JSON")
-        print("")
-        print("Examples:")
-        print("  python -m src.study_pack.lecture_pipeline.segmentation_layer.run_pipeline enriched_chunks.json")
-        print("  python -m src.study_pack.lecture_pipeline.segmentation_layer.run_pipeline enriched_chunks.json segments.json")
         sys.exit(1)
     
     input_file = sys.argv[1]
     output_file = sys.argv[2] if len(sys.argv) > 2 else None
     
-    # Check if input file exists
     input_path = Path(input_file)
     if not input_path.exists():
         print(f"Error: Input file not found: {input_file}")
         sys.exit(1)
     
-    # Create pipeline and process
     pipeline = SegmentationPipeline()
+    output = pipeline.process_file(input_path)
     
-    try:
-        output = pipeline.process_file(input_path)
-        
-        if output_file:
-            pipeline.save_output(output_file, output)
-        else:
-            # Print to stdout
-            print("")
-            print("Output JSON:")
-            print(pipeline.to_json(output))
-            
-    except Exception as e:
-        print(f"Error processing file: {e}")
-        sys.exit(1)
+    if output_file:
+        pipeline.save_output(output_file, output)
+    else:
+        print("")
+        print("Output JSON:")
+        print(pipeline.to_json(output))
 
 
 if __name__ == "__main__":

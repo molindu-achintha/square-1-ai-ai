@@ -21,35 +21,18 @@ from .tagging import tag_chunks
 
 
 class TranscriptPipeline:
-    """
-    Main pipeline class for processing lecture transcripts.
-    Coordinates all processing stages and provides configuration options.
-    """
+    """Main pipeline class for processing lecture transcripts."""
     
     def __init__(self, config: Optional[PipelineConfig] = None):
-        """
-        Initialize the pipeline with configuration.
-        
-        Args:
-            config: Pipeline configuration, uses default if not provided
-        """
+        """Initialize the pipeline with configuration."""
         self.config = config or DEFAULT_CONFIG
         self._last_output = None
     
     def process_file(self, file_path: Union[str, Path]) -> TranscriptOutput:
-        """
-        Process a transcript file through the complete pipeline.
-        
-        Args:
-            file_path: Path to the input transcript file
-            
-        Returns:
-            TranscriptOutput containing all processed chunks
-        """
+        """Process a transcript file through the complete pipeline."""
         path = Path(file_path)
         print(f"Processing transcript: {path.name}")
         
-        # Detect format
         source_format = detect_format(path)
         
         # Stage 1: Ingestion
@@ -68,26 +51,20 @@ class TranscriptPipeline:
         print("Stage 4: Sentence restoration and disfluency cleanup")
         segment_sentences = []
         for segment in processed_segments:
-            # Clean disfluencies
             cleaned_text = clean_disfluencies(segment.text, self.config)
-            
-            # Restore sentences
             restored_text = restore_sentences(cleaned_text)
             segment.text = restored_text
-            
-            # Stage 5: Linguistic preprocessing
             sentences = linguistic_process(restored_text, self.config)
             segment_sentences.append(sentences)
         
-        # Stage 6: Chunking
+        # Stage 5: Chunking
         print("Stage 5: Chunking content")
         chunks = create_chunks(processed_segments, segment_sentences, self.config)
         
-        # Stage 7: Tagging
+        # Stage 6: Tagging
         print("Stage 6: Applying rule-based tags")
         chunks = tag_chunks(chunks, self.config)
         
-        # Build output
         total_sentences = sum(len(chunk.sentences) for chunk in chunks)
         
         output = TranscriptOutput(
@@ -105,34 +82,20 @@ class TranscriptPipeline:
         
         self._last_output = output
         print(f"Pipeline complete: {len(chunks)} chunks, {total_sentences} sentences")
-        
         return output
     
     def process_text(self, text: str, speaker: str = "unknown") -> TranscriptOutput:
-        """
-        Process raw text directly without file input.
-        
-        Args:
-            text: Raw transcript text
-            speaker: Default speaker label
-            
-        Returns:
-            TranscriptOutput containing all processed chunks
-        """
+        """Process raw text directly without file input."""
         print("Processing raw text input")
         
-        # Create a single segment from the text
         segments = [Segment(text=text, speaker=speaker)]
         
-        # Stage 2: Preprocessing
         print("Stage 1: Preprocessing and cleaning")
         processed_segments = preprocess(segments, self.config)
         
-        # Stage 3: Speaker segmentation
         print("Stage 2: Speaker segmentation")
         processed_segments = segment_by_speaker(processed_segments, self.config)
         
-        # Stage 4: Sentence restoration and disfluency cleanup
         print("Stage 3: Sentence restoration and disfluency cleanup")
         segment_sentences = []
         for segment in processed_segments:
@@ -142,15 +105,12 @@ class TranscriptPipeline:
             sentences = linguistic_process(restored_text, self.config)
             segment_sentences.append(sentences)
         
-        # Stage 5: Chunking
         print("Stage 4: Chunking content")
         chunks = create_chunks(processed_segments, segment_sentences, self.config)
         
-        # Stage 6: Tagging
         print("Stage 5: Applying rule-based tags")
         chunks = tag_chunks(chunks, self.config)
         
-        # Build output
         total_sentences = sum(len(chunk.sentences) for chunk in chunks)
         
         output = TranscriptOutput(
@@ -168,19 +128,10 @@ class TranscriptPipeline:
         
         self._last_output = output
         print(f"Pipeline complete: {len(chunks)} chunks, {total_sentences} sentences")
-        
         return output
     
     def to_json(self, output: Optional[TranscriptOutput] = None) -> str:
-        """
-        Convert output to JSON string.
-        
-        Args:
-            output: TranscriptOutput to convert, uses last output if not provided
-            
-        Returns:
-            JSON string representation
-        """
+        """Convert output to JSON string."""
         if output is None:
             output = self._last_output
         
@@ -194,16 +145,7 @@ class TranscriptPipeline:
         output_path: Union[str, Path],
         output: Optional[TranscriptOutput] = None
     ) -> Path:
-        """
-        Save output to a JSON file.
-        
-        Args:
-            output_path: Path to save the output
-            output: TranscriptOutput to save, uses last output if not provided
-            
-        Returns:
-            Path to the saved file
-        """
+        """Save output to a JSON file."""
         if output is None:
             output = self._last_output
         
@@ -221,48 +163,28 @@ class TranscriptPipeline:
 
 
 def main():
-    """
-    CLI entry point for the transcript pipeline.
-    Usage: python -m src.study_pack.transcript_pipeline.pipeline <input_file> [output_file]
-    """
+    """CLI entry point for the transcript pipeline."""
     if len(sys.argv) < 2:
-        print("Usage: python -m src.study_pack.transcript_pipeline.pipeline <input_file> [output_file]")
-        print("")
-        print("Arguments:")
-        print("  input_file   Path to the transcript file (txt, srt, vtt, or json)")
-        print("  output_file  Optional path for the output JSON file")
-        print("")
-        print("Examples:")
-        print("  python -m src.study_pack.transcript_pipeline.pipeline lecture.txt")
-        print("  python -m src.study_pack.transcript_pipeline.pipeline lecture.srt output.json")
+        print("Usage: python -m src.study_pack.lecture_pipeline.preprocessing.pipeline <input_file> [output_file]")
         sys.exit(1)
     
     input_file = sys.argv[1]
     output_file = sys.argv[2] if len(sys.argv) > 2 else None
     
-    # Check if input file exists
     input_path = Path(input_file)
     if not input_path.exists():
         print(f"Error: Input file not found: {input_file}")
         sys.exit(1)
     
-    # Create pipeline and process
     pipeline = TranscriptPipeline()
+    output = pipeline.process_file(input_path)
     
-    try:
-        output = pipeline.process_file(input_path)
-        
-        if output_file:
-            pipeline.save_output(output_file, output)
-        else:
-            # Print to stdout
-            print("")
-            print("Output JSON:")
-            print(pipeline.to_json(output))
-            
-    except Exception as e:
-        print(f"Error processing transcript: {e}")
-        sys.exit(1)
+    if output_file:
+        pipeline.save_output(output_file, output)
+    else:
+        print("")
+        print("Output JSON:")
+        print(pipeline.to_json(output))
 
 
 if __name__ == "__main__":

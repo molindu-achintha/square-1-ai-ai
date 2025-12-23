@@ -9,20 +9,8 @@ from typing import List, Optional, Set
 from .config import AnnotationConfig, DEFAULT_ANNOTATION_CONFIG
 
 
-def extract_textbook_refs(
-    text: str,
-    config: Optional[AnnotationConfig] = None
-) -> List[str]:
-    """
-    Extract textbook references from text.
-    
-    Args:
-        text: Text to analyze
-        config: Annotation configuration
-        
-    Returns:
-        List of textbook reference strings
-    """
+def extract_textbook_refs(text: str, config: Optional[AnnotationConfig] = None) -> List[str]:
+    """Extract textbook references from text."""
     if config is None:
         config = DEFAULT_ANNOTATION_CONFIG
     
@@ -38,20 +26,8 @@ def extract_textbook_refs(
     return refs
 
 
-def extract_assignment_refs(
-    text: str,
-    config: Optional[AnnotationConfig] = None
-) -> List[str]:
-    """
-    Extract assignment references from text.
-    
-    Args:
-        text: Text to analyze
-        config: Annotation configuration
-        
-    Returns:
-        List of assignment reference strings
-    """
+def extract_assignment_refs(text: str, config: Optional[AnnotationConfig] = None) -> List[str]:
+    """Extract assignment references from text."""
     if config is None:
         config = DEFAULT_ANNOTATION_CONFIG
     
@@ -69,20 +45,8 @@ def extract_assignment_refs(
     return refs
 
 
-def extract_resource_refs(
-    text: str,
-    config: Optional[AnnotationConfig] = None
-) -> List[str]:
-    """
-    Extract online resource references from text.
-    
-    Args:
-        text: Text to analyze
-        config: Annotation configuration
-        
-    Returns:
-        List of resource reference strings
-    """
+def extract_resource_refs(text: str, config: Optional[AnnotationConfig] = None) -> List[str]:
+    """Extract online resource references from text."""
     if config is None:
         config = DEFAULT_ANNOTATION_CONFIG
     
@@ -94,7 +58,6 @@ def extract_resource_refs(
             refs.append("RESOURCE_REF: online material")
             break
     
-    # Check for URLs
     url_pattern = r"https?://[^\s]+"
     urls = re.findall(url_pattern, text)
     for url in urls:
@@ -108,24 +71,11 @@ def enrich_external_references(
     existing_refs: List[str],
     config: Optional[AnnotationConfig] = None
 ) -> List[str]:
-    """
-    Enrich external references for a segment.
-    
-    Args:
-        text: Segment text
-        existing_refs: Existing external references
-        config: Annotation configuration
-        
-    Returns:
-        Enriched list of external references
-    """
+    """Enrich external references for a segment."""
     if config is None:
         config = DEFAULT_ANNOTATION_CONFIG
     
-    # Start with existing refs
     all_refs: Set[str] = set(existing_refs)
-    
-    # Extract new refs
     all_refs.update(extract_textbook_refs(text, config))
     all_refs.update(extract_assignment_refs(text, config))
     all_refs.update(extract_resource_refs(text, config))

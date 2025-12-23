@@ -17,59 +17,35 @@ from .domain_concept_tagging import tag_domain_concepts
 
 
 class AnnotationPipeline:
-    """
-    Main pipeline class for annotation layer processing.
-    Enriches segments with annotations and metadata.
-    """
+    """Main pipeline class for annotation layer processing."""
     
     def __init__(self, config: Optional[AnnotationConfig] = None):
-        """
-        Initialize the pipeline with configuration.
-        
-        Args:
-            config: Annotation configuration, uses default if not provided
-        """
+        """Initialize the pipeline with configuration."""
         self.config = config or DEFAULT_ANNOTATION_CONFIG
         self._last_output = None
     
     def annotate_segment(self, segment: InputSegment) -> EnrichedSegment:
-        """
-        Apply all annotations to a single segment.
-        
-        Args:
-            segment: Input segment from segmentation layer
-            
-        Returns:
-            EnrichedSegment with all annotations
-        """
+        """Apply all annotations to a single segment."""
         text = segment.text
         
         # Stage 1: Rhetorical role enrichment
         rhetorical_roles = enrich_rhetorical_roles(
-            text,
-            segment.rhetorical_roles,
-            self.config
+            text, segment.rhetorical_roles, self.config
         )
         
         # Stage 2: Visual reference detection
         visual_ref = enrich_visual_reference(
-            text,
-            segment.visual_ref,
-            self.config
+            text, segment.visual_ref, self.config
         )
         
         # Stage 3: External reference extraction
         external_refs = enrich_external_references(
-            text,
-            segment.external_references,
-            self.config
+            text, segment.external_references, self.config
         )
         
         # Stage 4: Domain concept tagging
         domain_concepts = tag_domain_concepts(
-            text,
-            segment.subject_tags,
-            self.config
+            text, segment.subject_tags, self.config
         )
         
         # Stage 5: Quality flags
@@ -83,7 +59,6 @@ class AnnotationPipeline:
                     quality_flags.append("AMBIGUOUS_REFERENCE")
                     break
         
-        # Build enriched segment
         enriched = EnrichedSegment(
             segment_id=segment.segment_id,
             speaker=segment.speaker,
@@ -103,15 +78,7 @@ class AnnotationPipeline:
         return enriched
     
     def process_segments(self, segments: List[InputSegment]) -> List[EnrichedSegment]:
-        """
-        Process multiple segments through the pipeline.
-        
-        Args:
-            segments: List of input segments
-            
-        Returns:
-            List of enriched segments
-        """
+        """Process multiple segments through the pipeline."""
         enriched = []
         for i, segment in enumerate(segments):
             print(f"Annotating segment {i + 1}/{len(segments)}")
@@ -119,22 +86,13 @@ class AnnotationPipeline:
         return enriched
     
     def process_file(self, file_path: Union[str, Path]) -> AnnotationOutput:
-        """
-        Process a JSON file containing segments.
-        
-        Args:
-            file_path: Path to input JSON file
-            
-        Returns:
-            AnnotationOutput with enriched segments
-        """
+        """Process a JSON file containing segments."""
         path = Path(file_path)
         print(f"Processing file: {path.name}")
         
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
         
-        # Handle different input structures
         if isinstance(data, list):
             segment_data = data
         elif isinstance(data, dict):
@@ -145,15 +103,11 @@ class AnnotationPipeline:
         else:
             raise ValueError("Invalid input format")
         
-        # Parse input segments
         segments = [InputSegment.from_dict(s) for s in segment_data]
-        
         print(f"Loaded {len(segments)} segments")
         
-        # Process all segments
         enriched = self.process_segments(segments)
         
-        # Build output
         output = AnnotationOutput(
             segments=enriched,
             source_file=str(path.name),
@@ -169,7 +123,6 @@ class AnnotationPipeline:
         
         self._last_output = output
         print(f"Pipeline complete: {len(enriched)} segments annotated")
-        
         return output
     
     def to_json(self, output: Optional[AnnotationOutput] = None) -> str:
@@ -216,20 +169,14 @@ def main():
         sys.exit(1)
     
     pipeline = AnnotationPipeline()
+    output = pipeline.process_file(input_path)
     
-    try:
-        output = pipeline.process_file(input_path)
-        
-        if output_file:
-            pipeline.save_output(output_file, output)
-        else:
-            print("")
-            print("Output JSON:")
-            print(pipeline.to_json(output))
-            
-    except Exception as e:
-        print(f"Error processing file: {e}")
-        sys.exit(1)
+    if output_file:
+        pipeline.save_output(output_file, output)
+    else:
+        print("")
+        print("Output JSON:")
+        print(pipeline.to_json(output))
 
 
 if __name__ == "__main__":

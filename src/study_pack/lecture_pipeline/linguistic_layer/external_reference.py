@@ -4,22 +4,13 @@ Detects mentions of textbooks, assignments, and other external resources.
 """
 
 import re
-from typing import List, Optional, Tuple
+from typing import List, Optional
 
 from .config import LinguisticConfig, DEFAULT_LINGUISTIC_CONFIG
 
 
 def detect_textbook_refs(text: str, config: Optional[LinguisticConfig] = None) -> List[str]:
-    """
-    Detect textbook reference mentions in text.
-    
-    Args:
-        text: Input text to analyze
-        config: Linguistic configuration
-        
-    Returns:
-        List of textbook reference strings
-    """
+    """Detect textbook reference mentions in text."""
     if config is None:
         config = DEFAULT_LINGUISTIC_CONFIG
     
@@ -39,16 +30,7 @@ def detect_textbook_refs(text: str, config: Optional[LinguisticConfig] = None) -
 
 
 def detect_assignment_refs(text: str, config: Optional[LinguisticConfig] = None) -> List[str]:
-    """
-    Detect assignment and exercise mentions in text.
-    
-    Args:
-        text: Input text to analyze
-        config: Linguistic configuration
-        
-    Returns:
-        List of assignment reference strings
-    """
+    """Detect assignment and exercise mentions in text."""
     if config is None:
         config = DEFAULT_LINGUISTIC_CONFIG
     
@@ -68,32 +50,14 @@ def detect_assignment_refs(text: str, config: Optional[LinguisticConfig] = None)
 
 
 def detect_url_mentions(text: str) -> List[str]:
-    """
-    Detect URL mentions in text.
-    
-    Args:
-        text: Input text to analyze
-        
-    Returns:
-        List of detected URLs
-    """
-    # Pattern for URLs
+    """Detect URL mentions in text."""
     url_pattern = r"https?://[^\s<>\"{}|\\^`\[\]]+"
-    
     urls = re.findall(url_pattern, text)
     return [f"URL_REF: {url}" for url in urls]
 
 
 def detect_slide_refs(text: str) -> List[str]:
-    """
-    Detect slide reference mentions in text.
-    
-    Args:
-        text: Input text to analyze
-        
-    Returns:
-        List of slide reference strings
-    """
+    """Detect slide reference mentions in text."""
     patterns = [
         r"slide\s+(\d+)",
         r"on\s+this\s+slide",
@@ -116,15 +80,7 @@ def detect_slide_refs(text: str) -> List[str]:
 
 
 def detect_video_refs(text: str) -> List[str]:
-    """
-    Detect video reference mentions in text.
-    
-    Args:
-        text: Input text to analyze
-        
-    Returns:
-        List of video reference strings
-    """
+    """Detect video reference mentions in text."""
     patterns = [
         r"in\s+the\s+video",
         r"watch\s+(?:the\s+)?video",
@@ -144,29 +100,18 @@ def detect_video_refs(text: str) -> List[str]:
 
 
 def get_all_external_references(text: str, config: Optional[LinguisticConfig] = None) -> List[str]:
-    """
-    Get all external references from text.
-    
-    Args:
-        text: Input text to analyze
-        config: Linguistic configuration
-        
-    Returns:
-        List of all detected external references
-    """
+    """Get all external references from text."""
     if config is None:
         config = DEFAULT_LINGUISTIC_CONFIG
     
     references = []
-    
-    # Detect all types of references
     references.extend(detect_textbook_refs(text, config))
     references.extend(detect_assignment_refs(text, config))
     references.extend(detect_url_mentions(text))
     references.extend(detect_slide_refs(text))
     references.extend(detect_video_refs(text))
     
-    # Remove duplicates while preserving order
+    # Remove duplicates
     seen = set()
     unique_refs = []
     for ref in references:

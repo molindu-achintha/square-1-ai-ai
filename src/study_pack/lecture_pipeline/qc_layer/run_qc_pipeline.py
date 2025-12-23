@@ -26,15 +26,7 @@ class QCPipeline:
         self._total_corrections = 0
     
     def process_segment(self, segment: InputSegment) -> QCSegment:
-        """
-        Apply all QC operations to a single segment.
-        
-        Args:
-            segment: Input segment from annotation layer
-            
-        Returns:
-            QCSegment with corrections and audit log
-        """
+        """Apply all QC operations to a single segment."""
         original_text = segment.text
         audit_log = []
         all_flags = []
@@ -70,7 +62,6 @@ class QCPipeline:
         all_flags.extend(anno_flags)
         audit_log.extend(anno_log)
         
-        # Determine annotation consistency
         has_consistent = len([f for f in anno_flags if "MISMATCH" in f]) == 0
         
         # Stage 5: Quality scoring
@@ -122,7 +113,6 @@ class QCPipeline:
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
         
-        # Handle different input structures
         if isinstance(data, list):
             segment_data = data
         elif isinstance(data, dict):
@@ -137,7 +127,6 @@ class QCPipeline:
         print(f"Loaded {len(segments)} segments")
         
         qc_segments = self.process_segments(segments)
-        
         review_count = sum(1 for s in qc_segments if s.requires_manual_review)
         
         output = QCOutput(
@@ -157,10 +146,10 @@ class QCPipeline:
         
         self._last_output = output
         print(f"QC complete: {len(qc_segments)} segments, {review_count} need review, {self._total_corrections} corrections")
-        
         return output
     
     def to_json(self, output: Optional[QCOutput] = None) -> str:
+        """Convert output to JSON string."""
         if output is None:
             output = self._last_output
         if output is None:
@@ -168,6 +157,7 @@ class QCPipeline:
         return output.to_json()
     
     def save_output(self, output_path: Union[str, Path], output: Optional[QCOutput] = None) -> Path:
+        """Save output to a JSON file."""
         if output is None:
             output = self._last_output
         if output is None:
@@ -198,20 +188,14 @@ def main():
         sys.exit(1)
     
     pipeline = QCPipeline()
+    output = pipeline.process_file(input_path)
     
-    try:
-        output = pipeline.process_file(input_path)
-        
-        if output_file:
-            pipeline.save_output(output_file, output)
-        else:
-            print("")
-            print("Output JSON:")
-            print(pipeline.to_json(output))
-            
-    except Exception as e:
-        print(f"Error processing file: {e}")
-        sys.exit(1)
+    if output_file:
+        pipeline.save_output(output_file, output)
+    else:
+        print("")
+        print("Output JSON:")
+        print(pipeline.to_json(output))
 
 
 if __name__ == "__main__":

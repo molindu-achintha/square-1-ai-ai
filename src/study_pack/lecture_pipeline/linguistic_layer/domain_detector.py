@@ -11,16 +11,7 @@ from .config import LinguisticConfig, DEFAULT_LINGUISTIC_CONFIG
 
 
 def count_domain_keywords(tokens: List[str], keywords: Set[str]) -> int:
-    """
-    Count how many tokens match domain keywords.
-    
-    Args:
-        tokens: List of word tokens
-        keywords: Set of domain keywords
-        
-    Returns:
-        Count of matching keywords
-    """
+    """Count how many tokens match domain keywords."""
     tokens_lower = {t.lower() for t in tokens}
     return len(tokens_lower.intersection(keywords))
 
@@ -30,25 +21,13 @@ def detect_domain(
     tokens: Optional[List[str]] = None,
     config: Optional[LinguisticConfig] = None
 ) -> List[str]:
-    """
-    Detect the primary subject domain(s) of text.
-    
-    Args:
-        text: Input text to analyze
-        tokens: Optional pre-computed tokens
-        config: Linguistic configuration
-        
-    Returns:
-        List of detected domain tags
-    """
+    """Detect the primary subject domain(s) of text."""
     if config is None:
         config = DEFAULT_LINGUISTIC_CONFIG
     
-    # Get tokens if not provided
     if tokens is None:
         tokens = re.findall(r"\b\w+\b", text.lower())
     
-    # Count keywords for each domain
     domain_scores: Dict[str, int] = {
         "MATH": count_domain_keywords(tokens, config.math_keywords),
         "PHYSICS": count_domain_keywords(tokens, config.physics_keywords),
@@ -58,13 +37,9 @@ def detect_domain(
         "HISTORY": count_domain_keywords(tokens, config.history_keywords)
     }
     
-    # Get domains with score > 0
     detected = [domain for domain, score in domain_scores.items() if score > 0]
-    
-    # Sort by score (highest first)
     detected.sort(key=lambda d: domain_scores[d], reverse=True)
     
-    # If no specific domain detected, return GENERAL
     if not detected:
         return ["GENERAL"]
     
@@ -76,45 +51,19 @@ def get_primary_domain(
     tokens: Optional[List[str]] = None,
     config: Optional[LinguisticConfig] = None
 ) -> str:
-    """
-    Get the primary subject domain of text.
-    
-    Args:
-        text: Input text to analyze
-        tokens: Optional pre-computed tokens
-        config: Linguistic configuration
-        
-    Returns:
-        Primary domain tag
-    """
+    """Get the primary subject domain of text."""
     domains = detect_domain(text, tokens, config)
     return domains[0] if domains else "GENERAL"
 
 
 def is_stem_content(domains: List[str]) -> bool:
-    """
-    Check if detected domains indicate STEM content.
-    
-    Args:
-        domains: List of detected domain tags
-        
-    Returns:
-        True if content is STEM-related
-    """
+    """Check if detected domains indicate STEM content."""
     stem_domains = {"MATH", "PHYSICS", "CHEMISTRY", "BIOLOGY"}
     return bool(set(domains).intersection(stem_domains))
 
 
 def is_humanities_content(domains: List[str]) -> bool:
-    """
-    Check if detected domains indicate humanities content.
-    
-    Args:
-        domains: List of detected domain tags
-        
-    Returns:
-        True if content is humanities-related
-    """
+    """Check if detected domains indicate humanities content."""
     humanities_domains = {"LITERATURE", "HISTORY"}
     return bool(set(domains).intersection(humanities_domains))
 
@@ -124,17 +73,7 @@ def get_domain_analysis(
     tokens: Optional[List[str]] = None,
     config: Optional[LinguisticConfig] = None
 ) -> Dict[str, any]:
-    """
-    Get detailed domain analysis for text.
-    
-    Args:
-        text: Input text to analyze
-        tokens: Optional pre-computed tokens
-        config: Linguistic configuration
-        
-    Returns:
-        Dictionary with domain analysis results
-    """
+    """Get detailed domain analysis for text."""
     if config is None:
         config = DEFAULT_LINGUISTIC_CONFIG
     

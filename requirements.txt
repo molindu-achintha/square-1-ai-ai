@@ -1,0 +1,23 @@
+# Lecture Transcript Pipeline Requirements
+
+# Core NLP
+spacy>=3.7.0
+nltk>=3.8.0
+
+# LangChain ecosystem
+langchain>=0.1.0
+langchain-core>=0.1.0
+langchain-community>=0.0.20
+langchain-text-splitters>=0.0.1
+langgraph>=0.0.20
+
+# Spell checking
+pyspellchecker>=0.7.0
+
+# Data processing
+pydantic>=2.0.0
+
+# Setup after install:
+# pip install -r requirements.txt
+# python -m spacy download en_core_web_sm
+# python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
